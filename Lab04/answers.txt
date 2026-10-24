@@ -1,7 +1,0 @@
-5. Hai constructor DigitalVideoDisc(String title) và DigitalVideoDisc(String category) không thể cùng tồn tại. Java phân biệt overload theo kiểu và thứ tự tham số, không theo tên tham số; cả hai đều có chữ ký DigitalVideoDisc(String).
-
-9. Varargs tiện hơn khi truyền nhiều DVD trực tiếp: addDigitalVideoDisc(dvd1, dvd2, dvd3). Mảng phù hợp khi đã có sẵn dvdList. Varargs cũng nhận mảng. Lưu ý: addDigitalVideoDisc(DigitalVideoDisc...) và addDigitalVideoDisc(DigitalVideoDisc[]) có cùng chữ ký sau biên dịch nên không thể khai báo đồng thời.
-
-10. Java luôn truyền tham trị (pass by value).
-- swap(jungleDVD, cinderellaDVD) chỉ hoán đổi hai bản sao của tham chiếu bên trong hàm, không đổi biến tham chiếu ở main; vì thế tên DVD giữ nguyên.
-- changeTitle(jungleDVD, cinderellaDVD.getTitle()) nhận bản sao tham chiếu tới cùng đối tượng jungleDVD. Gọi setTitle() sửa trạng thái của đối tượng đó, nên tên đổi thành Cinderella.
