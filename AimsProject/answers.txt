@@ -1,0 +1,34 @@
+1. What should be the return type of this method (toString())?
+Kiểu trả về phải là String, vì phương thức này override phương thức Object.toString().
+
+2. Which classes are aggregates of other classes? Checking all constructors of whole classes if they initialize for their parts?
+Các lớp tổng hợp gồm: Cart (tập hợp các Media trong itemsOrdered), Store (tập hợp các Media trong itemsInStore), CompactDisc (tập hợp các Track trong tracks) và Book (tập hợp tên tác giả trong authors). Tất cả các 					constructor của những lớp này đều khởi tạo sẵn các danh sách ArrayList tương ứng để tránh bị null.
+
+3. If the passing object is not an instance of Media, what happens?
+Nếu ép kiểu trực tiếp o sang Media mà không kiểm tra trước, chương trình sẽ phát sinh ngoại lệ ClassCastException tại runtime (và nếu o là null rồi truy cập thuộc tính sẽ gây NullPointerException). Vì vậy cần kiểm tra `if (!(o instanceof Media)) return false;` trước khi ép kiểu.
+
+4. Iterate through the list and print out the information of the media by using toString() method. Observe what happens and explain in detail.
+Mặc dù danh sách có kiểu List<Media> và biến duyệt m có kiểu tĩnh compile-time là Media, nhưng tại thời điểm runtime Java gọi đúng phương thức toString() đã được ghi đè của lớp con tương ứng.
+
+5. What are the advantages of Polymorphism?
+- Tăng khả năng tái sử dụng và mở rộng mã nguồn: có thể thêm lớp con mới mà không cần sửa đổi mã nguồn đang sử dụng lớp cha/interface.
+- Mã nguồn gọn gàng, dễ bảo trì hơn vì xử lý chung qua kiểu cha/interface thay vì nhiều câu lệnh rẽ nhánh kiểm tra kiểu.
+- Giảm sự phụ thuộc giữa các thành phần trong hệ thống.
+
+6. How is Inheritance useful to achieve Polymorphism in Java?
+- Kế thừa tạo ra quan hệ là một, cho phép biến tham chiếu kiểu lớp cha trỏ tới đối tượng của các lớp con.
+- Các lớp con ghi override phương thức của lớp cha, nhờ đó Java có thể quyết định gọi đúng cài đặt của lớp con tại runtime.
+
+7. What are the differences between Polymorphism and Inheritance in Java?
+- Kế thừa là cơ chế cho phép lớp con thừa hưởng attribute và method từ lớp cha nhằm tái sử dụng mã và xây dựng phân cấp lớp.
+- Đa hình là khả năng một đối tượng hoặc phương thức có nhiều hình thái và thể hiện hành vi khác nhau thông qua cùng một giao diện chung.
+
+8. Suppose we are taking this Comparable interface approach:
+- What class should implement the Comparable interface?
+  Lớp Media nên triển khai Comparable<Media>.
+- In those classes, how should you implement the compareTo() method to reflect the ordering that we want?
+  So sánh this.title với other.title theo thứ tự bảng chữ cái, nếu tiêu đề giống nhau thì so sánh cost theo thứ tự giảm dần.
+- Can we have two ordering rules of the item (by title then cost and by cost then title) if we use this Comparable interface approach?
+  Không. Một lớp chỉ có thể định nghĩa duy nhất một phương thức compareTo(). Muốn có nhiều quy tắc sắp xếp khác nhau phải sử dụng các lớp Comparator riêng biệt.
+- Suppose the DVDs have a different ordering rule from the other media types, that is by title, then decreasing length, then cost. How would you modify your code to allow this?
+  Ghi đè phương thức compareTo(Media other) trong lớp DigitalVideoDisc: nếu other là thể hiện của DigitalVideoDisc thì so sánh theo title tăng dần, tiếp đến length giảm dần, cuối cùng là cost. Ngược lại gọi super.compareTo(other).
