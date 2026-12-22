@@ -1,13 +1,13 @@
-package hust.soict.globalict.test.polymorphism;
+package hust.soict.computerscience.test.polymorphism;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import hust.soict.globalict.aims.media.Book;
-import hust.soict.globalict.aims.media.CompactDisc;
-import hust.soict.globalict.aims.media.DigitalVideoDisc;
-import hust.soict.globalict.aims.media.Media;
-import hust.soict.globalict.aims.media.Track;
+import hust.soict.computerscience.aims.media.Book;
+import hust.soict.computerscience.aims.media.CompactDisc;
+import hust.soict.computerscience.aims.media.DigitalVideoDisc;
+import hust.soict.computerscience.aims.media.Media;
+import hust.soict.computerscience.aims.media.Track;
 
 public class TestPolymorphism {
     public static void main(String[] args) {

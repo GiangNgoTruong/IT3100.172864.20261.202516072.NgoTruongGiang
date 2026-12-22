@@ -1,4 +1,4 @@
-package hust.soict.globalict.aims.media;
+package hust.soict.computerscience.aims.media;
 
 public class Disc extends Media {
     private int length;

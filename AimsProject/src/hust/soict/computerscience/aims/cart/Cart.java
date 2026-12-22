@@ -1,11 +1,11 @@
-package hust.soict.globalict.aims.cart;
+package hust.soict.computerscience.aims.cart;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Locale;
 
-import hust.soict.globalict.aims.media.DigitalVideoDisc;
-import hust.soict.globalict.aims.media.Media;
+import hust.soict.computerscience.aims.media.DigitalVideoDisc;
+import hust.soict.computerscience.aims.media.Media;
 
 public class Cart {
     public static final int MAX_NUMBERS_ORDERED = 20;

@@ -1,4 +1,4 @@
-package hust.soict.globalict.aims.media;
+package hust.soict.computerscience.aims.media;
 
 import java.util.Comparator;
 

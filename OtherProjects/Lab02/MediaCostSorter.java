@@ -15,7 +15,6 @@ public class MediaCostSorter {
             mediaCosts[i] = Double.parseDouble(costStr.trim());
         }
 
-        String originalArrayStr = Arrays.toString(mediaCosts);
         Arrays.sort(mediaCosts);
 
         double sum = 0;

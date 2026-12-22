@@ -1,15 +1,16 @@
-package hust.soict.globalict.aims;
+package hust.soict.computerscience.aims;
 
 import java.util.Scanner;
 
-import hust.soict.globalict.aims.cart.Cart;
-import hust.soict.globalict.aims.media.Book;
-import hust.soict.globalict.aims.media.CompactDisc;
-import hust.soict.globalict.aims.media.DigitalVideoDisc;
-import hust.soict.globalict.aims.media.Media;
-import hust.soict.globalict.aims.media.Playable;
-import hust.soict.globalict.aims.media.Track;
-import hust.soict.globalict.aims.store.Store;
+import hust.soict.computerscience.aims.cart.Cart;
+import hust.soict.computerscience.aims.media.Book;
+import hust.soict.computerscience.aims.media.CompactDisc;
+import hust.soict.computerscience.aims.media.DigitalVideoDisc;
+import hust.soict.computerscience.aims.media.Media;
+import hust.soict.computerscience.aims.media.Playable;
+import hust.soict.computerscience.aims.media.Track;
+import hust.soict.computerscience.aims.store.Store;
+import hust.soict.computerscience.aims.screen.manager.StoreManagerScreen;
 
 public class Aims {
     private static Store store = new Store();
@@ -31,6 +32,9 @@ public class Aims {
                     break;
                 case 3:
                     seeCurrentCart();
+                    break;
+                case 4:
+                    javax.swing.SwingUtilities.invokeLater(() -> new StoreManagerScreen(store));
                     break;
                 case 0:
                     scanner.close();
@@ -62,9 +66,10 @@ public class Aims {
         System.out.println("1. View store");
         System.out.println("2. Update store");
         System.out.println("3. See current cart");
+        System.out.println("4. Open store manager screen");
         System.out.println("0. Exit");
         System.out.println("--------------------------------");
-        System.out.println("Please choose a number: 0-1-2-3");
+        System.out.println("Please choose a number: 0-1-2-3-4");
     }
 
     public static void storeMenu() {
