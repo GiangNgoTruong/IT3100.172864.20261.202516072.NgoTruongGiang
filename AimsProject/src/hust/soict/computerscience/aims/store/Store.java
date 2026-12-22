@@ -1,8 +1,8 @@
-package hust.soict.globalict.aims.store;
+package hust.soict.computerscience.aims.store;
 
 import java.util.ArrayList;
 
-import hust.soict.globalict.aims.media.Media;
+import hust.soict.computerscience.aims.media.Media;
 
 public class Store {
     private ArrayList<Media> itemsInStore = new ArrayList<Media>();
@@ -46,5 +46,9 @@ public class Store {
             System.out.println((i + 1) + ". " + itemsInStore.get(i).toString());
         }
         System.out.println("***************************************************");
+    }
+
+    public ArrayList<Media> getItemsInStore() {
+        return itemsInStore;
     }
 }

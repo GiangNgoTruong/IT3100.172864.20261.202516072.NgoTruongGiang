@@ -1,7 +1,7 @@
-package hust.soict.globalict.test.store;
+package hust.soict.computerscience.test.store;
 
-import hust.soict.globalict.aims.media.DigitalVideoDisc;
-import hust.soict.globalict.aims.store.Store;
+import hust.soict.computerscience.aims.media.DigitalVideoDisc;
+import hust.soict.computerscience.aims.store.Store;
 
 public class StoreTest {
     public static void main(String[] args) {

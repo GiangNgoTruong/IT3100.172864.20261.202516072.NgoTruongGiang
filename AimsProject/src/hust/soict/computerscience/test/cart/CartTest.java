@@ -1,7 +1,7 @@
-package hust.soict.globalict.test.cart;
+package hust.soict.computerscience.test.cart;
 
-import hust.soict.globalict.aims.cart.Cart;
-import hust.soict.globalict.aims.media.DigitalVideoDisc;
+import hust.soict.computerscience.aims.cart.Cart;
+import hust.soict.computerscience.aims.media.DigitalVideoDisc;
 
 public class CartTest {
     public static void main(String[] args) {

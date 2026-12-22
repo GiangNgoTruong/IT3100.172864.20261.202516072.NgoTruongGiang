@@ -1,6 +1,6 @@
-package hust.soict.globalict.test.disc;
+package hust.soict.computerscience.test.disc;
 
-import hust.soict.globalict.aims.media.DigitalVideoDisc;
+import hust.soict.computerscience.aims.media.DigitalVideoDisc;
 
 public class TestPassingParameter {
     public static void main(String[] args) {
