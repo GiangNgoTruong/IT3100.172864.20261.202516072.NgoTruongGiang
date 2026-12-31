@@ -1,5 +1,7 @@
 package hust.soict.computerscience.aims.media;
 
+import hust.soict.computerscience.aims.exception.PlayerException;
+
 import java.util.ArrayList;
 import java.util.Locale;
 
@@ -65,16 +67,20 @@ public class CompactDisc extends Disc implements Playable {
     }
 
     @Override
-    public void play() {
+    public void play() throws PlayerException {
         if (this.getLength() <= 0) {
             System.out.println("CD \"" + this.getTitle() + "\" cannot be played (length <= 0).");
-            return;
+            throw new PlayerException("CD cannot be played: " + getTitle());
         }
         System.out.println("Playing CD: " + this.getTitle());
         System.out.println("CD artist: " + this.artist);
         System.out.println("CD length: " + this.getLength());
         for (Track track : tracks) {
-            track.play();
+            try {
+                track.play();
+            } catch (PlayerException exception) {
+                throw new PlayerException("Cannot play CD: " + getTitle(), exception);
+            }
         }
     }
 

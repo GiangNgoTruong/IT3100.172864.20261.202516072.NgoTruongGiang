@@ -1,4 +1,5 @@
 package hust.soict.computerscience.aims.screen.manager;
+import hust.soict.computerscience.aims.exception.PlayerException;
 import hust.soict.computerscience.aims.media.*;
 
 import java.awt.*;
@@ -26,7 +27,7 @@ public class MediaStore extends JPanel {
                 try {
                     ((Playable) media).play();
                     JOptionPane.showMessageDialog(this, "Playing: " + media.getTitle(), "Play", JOptionPane.INFORMATION_MESSAGE);
-                } catch (RuntimeException exception) {
+                } catch (PlayerException exception) {
                     JOptionPane.showMessageDialog(this, exception.getMessage(), "Cannot play", JOptionPane.ERROR_MESSAGE);
                 }
             });

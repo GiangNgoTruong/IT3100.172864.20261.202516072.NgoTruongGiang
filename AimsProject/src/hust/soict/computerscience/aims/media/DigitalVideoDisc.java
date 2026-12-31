@@ -1,5 +1,7 @@
 package hust.soict.computerscience.aims.media;
 
+import hust.soict.computerscience.aims.exception.PlayerException;
+
 import java.util.Locale;
 
 public class DigitalVideoDisc extends Disc implements Playable {
@@ -36,10 +38,10 @@ public class DigitalVideoDisc extends Disc implements Playable {
     }
 
     @Override
-    public void play() {
+    public void play() throws PlayerException {
         if (this.getLength() <= 0) {
             System.out.println("DVD \"" + this.getTitle() + "\" cannot be played (length <= 0).");
-            return;
+            throw new PlayerException("DVD cannot be played: " + getTitle());
         }
         System.out.println("Playing DVD: " + this.getTitle());
         System.out.println("DVD length: " + this.getLength());

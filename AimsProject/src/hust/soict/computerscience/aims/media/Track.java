@@ -1,5 +1,7 @@
 package hust.soict.computerscience.aims.media;
 
+import hust.soict.computerscience.aims.exception.PlayerException;
+
 import java.util.Objects;
 
 public class Track implements Playable {
@@ -23,10 +25,10 @@ public class Track implements Playable {
     }
 
     @Override
-    public void play() {
+    public void play() throws PlayerException {
         if (this.length <= 0) {
             System.out.println("Track \"" + this.title + "\" cannot be played (length <= 0).");
-            return;
+            throw new PlayerException("Track cannot be played: " + title);
         }
         System.out.println("Playing track: " + this.title);
         System.out.println("Track length: " + this.length);

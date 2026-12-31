@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<BorderPane prefWidth="640" prefHeight="480" xmlns:fx="http://javafx.com/fxml/1" fx:controller="hust.soict.computerscience.javafx.PainterController">
+    <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+    <left>
+        <VBox spacing="8" BorderPane.alignment="CENTER">
+            <BorderPane.margin><Insets right="8"/></BorderPane.margin>
+            <TitledPane text="Tools">
+                <VBox spacing="8">
+                    <fx:define><ToggleGroup fx:id="tools"/></fx:define>
+                    <RadioButton text="Pen" selected="true" toggleGroup="$tools"/>
+                    <RadioButton text="Eraser" fx:id="eraser" toggleGroup="$tools"/>
+                </VBox>
+            </TitledPane>
+            <Button text="Clear" maxWidth="Infinity" onAction="#clearButtonPressed"/>
+        </VBox>
+    </left>
+    <center><Pane fx:id="drawingAreaPane" style="-fx-background-color: white;" onMouseDragged="#drawingAreaMouseDragged"/></center>
+</BorderPane>
