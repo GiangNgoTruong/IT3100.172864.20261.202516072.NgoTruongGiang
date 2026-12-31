@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" style="-fx-padding: 20;">
+    <top><HBox spacing="20"><Label text="CART" style="-fx-font-size: 40; -fx-text-fill: #004cff;"/><Button text="View Store" onAction="#viewStore"/></HBox></top>
+    <center><VBox spacing="10"><HBox spacing="10"><Label text="Filter"/><TextField fx:id="filter"/><RadioButton fx:id="byId" text="By ID" selected="true"><toggleGroup><ToggleGroup fx:id="filterGroup"/></toggleGroup></RadioButton><RadioButton text="By Title" toggleGroup="$filterGroup"/></HBox><TableView fx:id="table" VBox.vgrow="ALWAYS"/><HBox spacing="10"><Button fx:id="play" text="Play" onAction="#playSelected"/><Button fx:id="remove" text="Remove" onAction="#removeSelected"/></HBox></VBox></center>
+    <bottom><HBox spacing="10"><Label text="Total:"/><Label fx:id="total"/><Button text="Place Order" onAction="#placeOrder"/></HBox></bottom>
+</BorderPane>

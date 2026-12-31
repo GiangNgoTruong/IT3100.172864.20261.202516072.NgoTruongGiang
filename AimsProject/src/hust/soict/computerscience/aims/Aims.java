@@ -1,6 +1,7 @@
 package hust.soict.computerscience.aims;
 
 import java.util.Scanner;
+import hust.soict.computerscience.aims.exception.PlayerException;
 
 import hust.soict.computerscience.aims.cart.Cart;
 import hust.soict.computerscience.aims.media.Book;
@@ -158,7 +159,7 @@ public class Aims {
             if (choice == 1) {
                 addToCartAndReport(media);
             } else if (choice == 2 && playable) {
-                ((Playable) media).play();
+                playSafely((Playable) media);
             } else if (choice == 0) {
                 return;
             } else {
@@ -194,7 +195,7 @@ public class Aims {
             return;
         }
         if (media instanceof Playable) {
-            ((Playable) media).play();
+            playSafely((Playable) media);
         } else {
             System.out.println("This media cannot be played.");
         }
@@ -309,7 +310,7 @@ public class Aims {
                     if (toPlay == null) {
                         System.out.println("Media not found in cart.");
                     } else if (toPlay instanceof Playable) {
-                        ((Playable) toPlay).play();
+                        playSafely((Playable) toPlay);
                     } else {
                         System.out.println("This media cannot be played.");
                     }
@@ -355,6 +356,14 @@ public class Aims {
             cart.sortByCost();
         } else {
             System.out.println("Invalid choice.");
+        }
+    }
+
+    private static void playSafely(Playable media) {
+        try {
+            media.play();
+        } catch (PlayerException exception) {
+            System.err.println(exception.getMessage());
         }
     }
 

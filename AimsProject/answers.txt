@@ -2,7 +2,7 @@
 Kiểu trả về phải là String, vì phương thức này override phương thức Object.toString().
 
 2. Which classes are aggregates of other classes? Checking all constructors of whole classes if they initialize for their parts?
-Các lớp tổng hợp gồm: Cart (tập hợp các Media trong itemsOrdered), Store (tập hợp các Media trong itemsInStore), CompactDisc (tập hợp các Track trong tracks) và Book (tập hợp tên tác giả trong authors). Tất cả các 					constructor của những lớp này đều khởi tạo sẵn các danh sách ArrayList tương ứng để tránh bị null.
+Các lớp tổng hợp gồm: Cart (tập hợp các Media trong itemsOrdered), Store (tập hợp các Media trong itemsInStore), CompactDisc (tập hợp các Track trong tracks) và Book (tập hợp tên tác giả trong authors). Tất cả các constructor của những lớp này đều khởi tạo sẵn các danh sách ArrayList tương ứng để tránh bị null.
 
 3. If the passing object is not an instance of Media, what happens?
 Nếu ép kiểu trực tiếp o sang Media mà không kiểm tra trước, chương trình sẽ phát sinh ngoại lệ ClassCastException tại runtime (và nếu o là null rồi truy cập thuộc tính sẽ gây NullPointerException). Vì vậy cần kiểm tra `if (!(o instanceof Media)) return false;` trước khi ép kiểu.
@@ -32,3 +32,14 @@ Mặc dù danh sách có kiểu List<Media> và biến duyệt m có kiểu tĩn
   Không. Một lớp chỉ có thể định nghĩa duy nhất một phương thức compareTo(). Muốn có nhiều quy tắc sắp xếp khác nhau phải sử dụng các lớp Comparator riêng biệt.
 - Suppose the DVDs have a different ordering rule from the other media types, that is by title, then decreasing length, then cost. How would you modify your code to allow this?
   Ghi đè phương thức compareTo(Media other) trong lớp DigitalVideoDisc: nếu other là thể hiện của DigitalVideoDisc thì so sánh theo title tăng dần, tiếp đến length giảm dần, cuối cùng là cost. Ngược lại gọi super.compareTo(other).
+
+Lab 07
+
+6.3. Explain initialize() method
+Hàm initialize() được tự động gọi sau khi nạp xong FXML, dùng để khởi tạo cấu hình ban đầu cho giỏ hàng.
+
+7. Explain the code
+FXMLLoader nạp màn hình mới, sau đó setScene() thay đổi giao diện của Stage hiện tại.
+
+11. What happens when you don’t update for them to catch?
+Chương trình sẽ báo lỗi biên dịch nếu PlayerException không được bắt bằng try-catch hoặc khai báo bằng throws.

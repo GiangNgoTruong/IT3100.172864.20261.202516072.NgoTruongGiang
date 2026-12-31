@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" spacing="12" style="-fx-padding: 20;">
+    <HBox spacing="20"><Label text="AIMS" style="-fx-font-size: 40; -fx-text-fill: #004cff;"/><Button text="View Cart" onAction="#viewCart"/></HBox>
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"><GridPane fx:id="items" hgap="20" vgap="20"/></ScrollPane>
+</VBox>
